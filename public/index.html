@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroMercado — Inicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1412;
+      --card: #1a221d;
+      --border: #2d3b32;
+      --green: #3d9b5c;
+      --green-hover: #4fb86e;
+      --green-glow: rgba(61, 155, 92, 0.25);
+      --text: #e8ede9;
+      --text-muted: #8a9a8e;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, var(--green-glow), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(61, 155, 92, 0.08), transparent);
+    }
+
+    .home-card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .logo p {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--green);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: var(--green-hover); }
+    .btn:active { transform: scale(0.99); }
+  </style>
+</head>
+<body>
+  <div class="home-card">
+    <div class="logo">
+      <h1>Agro<span>Mercado</span></h1>
+      <p>Bienvenido, elige cómo quieres continuar</p>
+    </div>
+
+    <a href="registro.html" class="btn">Registrarme</a>
+    <a href="login.html" class="btn">Iniciar sesión</a>
+  </div>
+</body>
+</html>

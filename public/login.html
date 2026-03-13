@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AgroMercado — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1412;
+      --card: #1a221d;
+      --border: #2d3b32;
+      --green: #3d9b5c;
+      --green-hover: #4fb86e;
+      --text: #e8ede9;
+      --text-muted: #8a9a8e;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 320px; /* más compacto */
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .input-group {
+      margin-bottom: 1rem;
+    }
+
+    .input-group input {
+      width: 90%; /* más estrecho */
+      padding: 0.6rem 0.8rem; /* menos alto y ancho */
+      border-radius: 10px;
+      border: none;
+      background: #2d3b32;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .input-group input::placeholder {
+      color: var(--text-muted);
+    }
+
+    button {
+      width: 90%; /* igual que los inputs */
+      padding: 0.8rem;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover { background: var(--green-hover); }
+    button:active { transform: scale(0.98); }
+
+    #mensaje {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Iniciar sesión</h2>
+    <form id="loginForm">
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Usuario" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Contraseña" required>
+      </div>
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="mensaje"></p>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await res.json();
+      if (data.message === 'Inicio de sesión exitoso') {
+        window.location.href = "productos.html";
+      } else {
+        document.getElementById('mensaje').textContent = data.error;
+      }
+    });
+  </script>
+</body>
+</html>
