@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrito — AgroMercado</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0f1412; --card:#1a221d; --border:#2d3b32;
+      --green:#3d9b5c; --green-hover:#4fb86e;
+      --text:#e8ede9; --text-muted:#8a9a8e; --error:#e85d5d;
+    }
+
+    body {
+      font-family:'DM Sans',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header {
+      background:var(--green);
+      padding:1rem 2rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    header h1 {
+      margin:0;
+      color:#fff;
+    }
+
+    .back-btn {
+      background:#fff;
+      color:var(--green);
+      padding:0.5rem 1rem;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .back-btn:hover {
+      background:var(--green-hover);
+      color:#fff;
+    }
+
+    main {
+      flex:1;
+      padding:2rem;
+    }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      background:var(--card);
+      border-radius:12px;
+      overflow:hidden;
+    }
+
+    th, td {
+      padding:0.8rem;
+      border-bottom:1px solid var(--border);
+      text-align:left;
+    }
+
+    th {
+      background:var(--green);
+      color:#fff;
+    }
+
+    tr:hover {
+      background:#2d3b32;
+    }
+
+    .btn {
+      padding:0.4rem 0.8rem;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .btn-delete {
+      background:var(--error);
+      color:#fff;
+    }
+
+    .btn-delete:hover {
+      background:#ff7b7b;
+    }
+
+    .acciones {
+      margin-top:1.5rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .total {
+      font-size:1.2rem;
+      font-weight:bold;
+    }
+
+    .btn-clear {
+      background:var(--error);
+      color:#fff;
+      padding:0.6rem 1rem;
+      border-radius:8px;
+      cursor:pointer;
+      border:none;
+      margin-left:10px;
+    }
+
+    .btn-clear:hover {
+      background:#ff7b7b;
+    }
+
+    .btn-buy {
+      background:var(--green);
+    }
+
+    .btn-buy:hover {
+      background:var(--green-hover);
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="web_usuarios.html" class="back-btn">← Volver</a>
+  <h1>Mi Carrito 🛒</h1>
+  <div></div>
+</header>
+
+<main>
+
+  <table id="tablaCarrito">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Precio</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="acciones">
+    <div class="total" id="total"></div>
+
+    <div>
+      <button class="btn-clear" onclick="vaciarCarrito()">Vaciar carrito</button>
+      <button class="btn-clear btn-buy" onclick="comprar()">Comprar</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+function cargarCarrito() {
+  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  const tbody = document.querySelector("#tablaCarrito tbody");
+  const totalDiv = document.getElementById("total");
+
+  tbody.innerHTML = "";
+
+  let total = 0;
+
+  if (carrito.length === 0) {
+    tbody.innerHTML = "<tr><td colspan='3'>Tu carrito está vacío 😢</td></tr>";
+    totalDiv.textContent = "";
+    return;
+  }
+
+  carrito.forEach((p, index) => {
+    total += Number(p.precio);
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${p.nombre}</td>
+      <td>$${p.precio}</td>
+      <td>
+        <button class="btn btn-delete" onclick="eliminarProducto(${index})">Eliminar</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  totalDiv.textContent = "Total: $" + total;
+}
+
+function eliminarProducto(index) {
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  carrito.splice(index, 1);
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+  cargarCarrito();
+}
+
+function vaciarCarrito() {
+  if (!confirm("¿Vaciar todo el carrito?")) return;
+  localStorage.removeItem("carrito");
+  cargarCarrito();
+}
+
+// 🔥 COMPRA
+function comprar() {
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+  if (carrito.length === 0) {
+    alert("Tu carrito está vacío bro 😒");
+    return;
+  }
+
+  let compras = JSON.parse(localStorage.getItem("compras")) || [];
+
+  compras.push({
+    fecha: new Date().toLocaleString(),
+    productos: carrito
+  });
+
+  localStorage.setItem("compras", JSON.stringify(compras));
+
+  localStorage.removeItem("carrito");
+
+  alert("✅ Compra exitosa, puedes ver tus compras en 'Compras'");
+
+  cargarCarrito();
+}
+
+cargarCarrito();
+</script>
+
+</body>
+</html>

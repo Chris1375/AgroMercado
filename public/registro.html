@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registro — AgroMercado</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -22,195 +20,192 @@
 
     body {
       font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
+      height: 100vh;
       background: var(--bg);
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, var(--green-glow), transparent),
-        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(61, 155, 92, 0.08), transparent);
+      margin: 0;
     }
 
     .register-card {
       width: 100%;
-      max-width: 450px;
+      max-width: 360px; 
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 2.5rem;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      border-radius: 16px;
+      padding: 1.8rem;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
     }
 
     .logo {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 1.2rem;
     }
 
     .logo h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 1.3rem;
+      margin: 0;
     }
 
-    .logo span {
-      color: var(--green);
-    }
+    .logo span { color: var(--green); }
 
     .form-group {
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.8rem; 
     }
 
     .form-group label {
-      display: block;
       font-size: 0.85rem;
-      font-weight: 500;
       color: var(--text-muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.2rem;
+      display: block;
     }
 
     .form-group input {
       width: 100%;
-      padding: 0.9rem 1rem;
-      font-size: 1rem;
-      color: var(--text);
+      padding: 0.6rem 0.7rem;
+      font-size: 0.95rem;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      border-radius: 8px;
+      color: var(--text);
     }
 
     .form-group input:focus {
       border-color: var(--green);
-      box-shadow: 0 0 0 3px var(--green-glow);
+      box-shadow: 0 0 0 2px var(--green-glow);
+      outline: none;
     }
 
     .btn {
       width: 100%;
-      padding: 0.95rem 1rem;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #fff;
+      padding: 0.7rem;
+      font-size: 1.1rem;
       background: var(--green);
+      color: #fff;
       border: none;
-      border-radius: 12px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
       margin-top: 0.5rem;
     }
 
     .btn:hover { background: var(--green-hover); }
-    .btn:active { transform: scale(0.99); }
 
     .message {
-      min-height: 1.4rem;
-      margin-top: 1rem;
-      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
       text-align: center;
-      color: var(--text-muted);
     }
-
-    .message.error { color: var(--error); }
-    .message.success { color: var(--green); }
 
     .footer-link {
       text-align: center;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
+      font-size: 1.0rem;
+      color: var(--text-muted);
     }
 
     .footer-link a {
       color: var(--green);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
+      margin-left: 4px;
     }
 
     .footer-link a:hover { text-decoration: underline; }
+
+    .back-btn {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--green);
+      color: #fff;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+
+    .back-btn:hover { background: var(--green-hover); }
   </style>
 </head>
+
 <body>
+  <a href="index.html" class="back-btn">← Volver</a>
+
   <div class="register-card">
     <div class="logo">
       <h1>Agro<span>Mercado</span></h1>
-      <p>Crea tu cuenta</p>
     </div>
 
     <form id="registerForm">
       <div class="form-group">
-        <label for="nombre">Nombre completo</label>
-        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+        <label>Nombre</label>
+        <input type="text" id="nombre" required>
       </div>
+
       <div class="form-group">
-        <label for="usuario">Nombre de usuario</label>
-        <input type="text" id="usuario" name="usuario" placeholder="Tu nombre de usuario" required>
+        <label>Usuario</label>
+        <input type="text" id="usuario" required>
       </div>
+
       <div class="form-group">
-        <label for="correo">Correo electrónico</label>
-        <input type="email" id="correo" name="correo" placeholder="ejemplo@email.com" required>
+        <label>Correo</label>
+        <input type="email" id="correo" required>
       </div>
+
       <div class="form-group">
-        <label for="telefono">Teléfono</label>
-        <input type="tel" id="telefono" name="telefono" placeholder="Tu número de teléfono" required>
+        <label>Teléfono</label>
+        <input type="tel" id="telefono" required>
       </div>
+
       <div class="form-group">
-        <label for="password">Contraseña</label>
-        <input type="password" id="password" name="password" placeholder="Tu contraseña" required>
+        <label>Contraseña</label>
+        <input type="password" id="password" required>
       </div>
+
       <button type="submit" class="btn">Registrarme</button>
     </form>
 
-    <p id="message" class="message" role="status"></p>
+    <p id="message" class="message"></p>
 
     <div class="footer-link">
-      <a href="login.html">¿Ya tienes cuenta? Inicia sesión</a>
+      ¿Ya tienes una cuenta?
+      <a href="login.html">Inicia sesión</a>
     </div>
   </div>
 
   <script>
-    const API_BASE = (window.location.origin === 'http://localhost:5000' || window.location.origin === 'http://127.0.0.1:5000') ? '' : 'http://localhost:5000';
     const form = document.getElementById('registerForm');
-    const messageEl = document.getElementById('message');
-
-    function setMessage(text, type = '') {
-      messageEl.textContent = text;
-      messageEl.className = 'message' + (type ? ' ' + type : '');
-    }
+    const message = document.getElementById('message');
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const nombre = document.getElementById('nombre').value.trim();
-      const usuario = document.getElementById('usuario').value.trim();
-      const correo = document.getElementById('correo').value.trim();
-      const telefono = document.getElementById('telefono').value.trim();
-      const password = document.getElementById('password').value;
 
-      if (!nombre || !usuario || !correo || !telefono || !password) {
-        setMessage('Completa todos los campos.', 'error');
-        return;
-      }
-
-      setMessage('Registrando...');
+      const datos = {
+        nombre: document.getElementById('nombre').value,
+        username: document.getElementById('usuario').value,
+        email: document.getElementById('correo').value,
+        telefono: document.getElementById('telefono').value,
+        password: document.getElementById('password').value
+      };
 
       try {
         const res = await fetch('/register', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ nombre, username: usuario, email: correo, telefono, password })
-});
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
 
         const data = await res.json();
 
         if (res.ok) {
-          setMessage(data.message || 'Registro exitoso.', 'success');
+          message.textContent = "Usuario registrado exitosamente";
           form.reset();
         } else {
-          setMessage(data.error || 'Error al registrarse.', 'error');
+          message.textContent = data.error || "Error";
         }
       } catch (err) {
-        setMessage('No se pudo conectar al servidor.', 'error');
+        message.textContent = "Error de conexión";
       }
     });
   </script>

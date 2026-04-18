@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AgroMercado — Admin Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1412;
+      --card: #1a221d;
+      --border: #2d3b32;
+      --green: #3d9b5c;
+      --green-hover: #4fb86e;
+      --text: #e8ede9;
+      --text-muted: #8a9a8e;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+    }
+    h2 { margin-bottom: 1.5rem; font-weight: 700; }
+    .input-group { margin-bottom: 1rem; }
+    .input-group input {
+      width: 90%;
+      padding: 0.7rem;
+      border-radius: 12px;
+      border: none;
+      background: #2d3b32;
+      color: var(--text);
+    }
+    .btn {
+      width: 90%;
+      padding: 0.9rem;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    .btn:hover { background: var(--green-hover); }
+    #mensaje { margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Botón fijo arriba a la izquierda */
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--green);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .back-btn:hover { background: var(--green-hover); }
+  </style>
+</head>
+<body>
+  <!-- Botón de volver -->
+  <a href="index.html" class="back-btn">← Volver al inicio</a>
+
+  <div class="card">
+    <h2>Login Administrador</h2>
+    <form id="adminLoginForm">
+      <div class="input-group">
+        <input type="text" id="username" placeholder="Usuario admin" required>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" placeholder="Contraseña" required>
+      </div>
+      <button type="submit" class="btn">Entrar</button>
+    </form>
+    <p id="mensaje"></p>
+  </div>
+
+  <script>
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      const res = await fetch('/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await res.json();
+      if (data.message === 'Inicio de sesión exitoso' && data.role === 'admin') {
+        window.location.href = "admin.html"; // página exclusiva admin
+      } else {
+        document.getElementById('mensaje').textContent = data.error || "No tienes permisos de administrador";
+      }
+    });
+  </script>
+</body>
+</html>

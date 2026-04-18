@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Crear Administrador — AgroMercado</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0f1412; --card:#1a221d; --border:#2d3b32;
+      --green:#3d9b5c; --green-hover:#4fb86e;
+      --text:#e8ede9; --text-muted:#8a9a8e; --error:#e85d5d;
+    }
+    body {
+      font-family:'DM Sans',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      margin:0;
+    }
+    .card {
+      background:var(--card);
+      padding:2rem;
+      border-radius:16px;
+      width:350px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    }
+    .card h2 { color:var(--green); margin-bottom:1rem; text-align:center;}
+    .form-group { margin-bottom:1rem; }
+    .form-group label { display:block; font-size:0.85rem; color:var(--text-muted); margin-bottom:0.3rem;}
+    .form-group input {
+      width:100%; padding:0.8rem; border-radius:10px;
+      border:1px solid var(--border); background:#0f1412; color:var(--text);
+    }
+    .btn {
+      width:100%; padding:0.9rem; background:var(--green);
+      color:#fff; border:none; border-radius:12px;
+      font-weight:600; cursor:pointer; margin-top:1rem;
+    }
+    .btn:hover { background:var(--green-hover);}
+    .message { margin-top:1rem; text-align:center; font-size:0.9rem;}
+    .message.success { color:lightgreen;}
+    .message.error { color:var(--error);}
+    .back-btn {
+      display:block; margin-top:1rem; text-align:center;
+      color:var(--green); text-decoration:none; font-weight:600;
+    }
+    .back-btn:hover { text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Crear nuevo administrador</h2>
+    <form id="adminForm">
+      <div class="form-group">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" required>
+      </div>
+      <div class="form-group">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" required>
+      </div>
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" required>
+      </div>
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" required>
+      </div>
+      <button type="submit" class="btn">Guardar Admin</button>
+    </form>
+    <p id="mensaje" class="message"></p>
+    <a href="admin.html" class="back-btn">← Volver al panel</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('adminForm');
+    const mensaje = document.getElementById('mensaje');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const datos = {
+        nombre: document.getElementById('nombre').value,
+        username: document.getElementById('usuario').value,
+        email: document.getElementById('correo').value,
+        telefono: document.getElementById('telefono').value,
+        password: document.getElementById('password').value,
+        role: "admin" // 👈 aquí se fuerza el rol
+      };
+
+      try {
+        const res = await fetch('http://localhost:5000/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          mensaje.className = "message success";
+          mensaje.textContent = "✅ Administrador creado exitosamente";
+          form.reset();
+        } else {
+          mensaje.className = "message error";
+          mensaje.textContent = "❌ " + data.error;
+        }
+      } catch (err) {
+        mensaje.className = "message error";
+        mensaje.textContent = "❌ Error de conexión con el servidor";
+      }
+    });
+  </script>
+</body>
+</html>

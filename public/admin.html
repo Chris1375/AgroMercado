@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AgroMercado — Panel Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {  
+      --bg:#0f1412; --card:#1a221d; --border:#2d3b32;  
+      --green:#3d9b5c; --green-hover:#4fb86e;  
+      --text:#e8ede9; --text-muted:#8a9a8e; --error:#e85d5d;  
+    }
+    body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); margin:0; min-height:100vh; display:flex; flex-direction:column;}
+    header { background:var(--green); padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center;}
+    header h1 { margin:0; font-size:1.5rem; font-weight:700; color:#fff;}
+    .perfil { background:#fff; color:#333; padding:0.5rem 1rem; border-radius:20px; cursor:pointer; font-weight:bold;}
+    main { flex:1; padding:2rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.5rem;}
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.5rem; box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+    .card h2 { margin-top:0; color:var(--green); font-size:1.2rem;}
+    .card button { margin-top:1rem; padding:0.8rem 1rem; background:var(--green); color:#fff; border:none; border-radius:10px; cursor:pointer; font-weight:600;}
+    .card button:hover { background:var(--green-hover);}
+    input[type="file"] { margin-top:1rem; color:var(--text);}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Panel de Administración</h1>
+    <div class="perfil" onclick="cerrarSesion()">Cerrar sesión</div>
+  </header>
+
+  <main>
+    <!-- Gestión de Productos -->
+    <div class="card">
+      <h2>Gestión de Productos</h2>
+      <p>Aquí puedes administrar los productos del mercado.</p>
+      <button onclick="location.href='productos_admin.html'">Ir a gestión de productos</button>
+    </div>
+
+    <!-- Gestión de Usuarios -->
+    <div class="card">
+      <h2>Gestión de Usuarios</h2>
+      <p>Administra las cuentas de los usuarios registrados.</p>
+      <button onclick="location.href='usuarios_admin.html'">Ir a gestión de usuarios</button>
+    </div>
+
+    <!-- Crear nuevo Admin -->
+    <div class="card">
+      <h2>Administradores</h2>
+      <p>Desde aquí puedes crear nuevos administradores.</p>
+      <button onclick="location.href='crear_admin.html'">Crear nuevo administrador</button>
+    </div>
+
+    <!-- Reportes -->
+    <div class="card">
+      <h2>Reportes</h2>
+      <p>Consulta estadísticas de ventas y actividad en la plataforma.</p>
+      <button onclick="alert('Función ver reportes')">Ver reportes</button>
+    </div>
+
+    <!-- Respaldo de Base de Datos -->
+    <div class="card">
+      <h2>Respaldo de Base de Datos</h2>
+      <p>Exporta o restaura la base de datos en formato JSON.</p>
+      <button onclick="exportarDB()">Exportar JSON</button>
+      <input type="file" id="importFile" accept=".json">
+      <button onclick="importarDB()">Restaurar desde JSON</button>
+    </div>
+  </main>
+
+  <script>
+    function cerrarSesion() {
+      window.location.href = "index.html";
+    }
+
+    async function exportarDB() {
+      try {
+        const res = await fetch('http://localhost:5000/admin/export', { method: 'GET' });
+        const data = await res.json();
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'backup_agromercado.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert("Error exportando la base de datos");
+        console.error(err);
+      }
+    }
+
+    async function importarDB() {
+      const fileInput = document.getElementById('importFile');
+      if (!fileInput.files.length) {
+        alert("Selecciona un archivo JSON primero");
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const res = await fetch('http://localhost:5000/admin/import', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (res.ok) {
+          alert("Base de datos restaurada correctamente");
+        } else {
+          alert("Error restaurando: " + data.error);
+        }
+      } catch (err) {
+        alert("Error de conexión al restaurar");
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>

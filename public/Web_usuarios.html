@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AgroMercado — Catálogo</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg:#0f1412; 
+      --card:#1a221d; 
+      --border:#2d3b32;
+      --green:#3d9b5c; 
+      --green-hover:#4fb86e;
+      --text:#e8ede9; 
+      --text-muted:#8a9a8e;
+      --error:#e85d5d;
+    }
+
+    body {
+      font-family:'DM Sans',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    header {
+      background:var(--green);
+      padding:1rem 2rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+    }
+
+    header h1 {
+      margin:0;
+      color:#fff;
+    }
+
+    .search-bar {
+      flex:0.5;
+      margin:0 1rem;
+    }
+
+    .search-bar input {
+      width:100%;
+      padding:0.5rem 0.8rem;
+      border-radius:20px;
+      border:none;
+      background:#fff;
+    }
+
+    .header-right {
+      display:flex;
+      align-items:center;
+    }
+
+    .carrito {
+      margin-right:1rem;
+      font-size:1.5rem;
+      cursor:pointer;
+      position:relative;
+    }
+
+    .contador {
+      position:absolute;
+      top:-8px;
+      right:-10px;
+      background:var(--error);
+      color:#fff;
+      font-size:0.7rem;
+      padding:2px 6px;
+      border-radius:50%;
+    }
+
+    .perfil-menu {
+      position:relative;
+    }
+
+    .perfil-btn {
+      background:#fff;
+      color:var(--green);
+      padding:0.5rem 1rem;
+      border-radius:20px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .dropdown {
+      display:none;
+      position:absolute;
+      right:0;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:8px;
+      overflow:hidden;
+    }
+
+    .dropdown a {
+      display:block;
+      padding:0.8rem;
+      color:var(--text);
+      text-decoration:none;
+    }
+
+    .dropdown a:hover {
+      background:var(--green);
+      color:#fff;
+    }
+
+    .perfil-menu:hover .dropdown {
+      display:block;
+    }
+
+    main {
+      flex:1;
+      padding:2rem;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:1.5rem;
+    }
+
+    .card {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:1rem;
+      box-shadow:0 5px 15px rgba(0,0,0,0.3);
+      display:flex;
+      flex-direction:column;
+      transition:0.2s;
+    }
+
+    .card:hover {
+      transform:translateY(-5px);
+    }
+
+    .card img {
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      border-radius:8px;
+      margin-bottom:0.5rem;
+    }
+
+    .card h3 {
+      margin:0;
+      color:var(--green);
+    }
+
+    .card p {
+      font-size:0.85rem;
+      color:var(--text-muted);
+      margin:0.3rem 0;
+    }
+
+    .price {
+      font-weight:bold;
+      font-size:1.1rem;
+    }
+
+    .btn {
+      margin-top:auto;
+      padding:0.6rem;
+      background:var(--green);
+      border:none;
+      border-radius:8px;
+      color:#fff;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .btn:hover {
+      background:var(--green-hover);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>AgroMercado</h1>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Buscar productos...">
+  </div>
+
+  <div class="header-right">
+    <div class="carrito" onclick="window.location.href='carrito.html'">
+      🛒
+      <span id="contadorCarrito" class="contador">0</span>
+    </div>
+
+    <div class="perfil-menu">
+      <div class="perfil-btn">Mi Perfil ▾</div>
+      <div class="dropdown">
+        <a href="compras.html">Compras</a>
+        <a href="vender.html">Vender</a>
+        <a href="ventas.html">Ventas</a>
+        <a href="configuracion.html">Configuración</a>
+        <a href="index.html">Cerrar sesión</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="productosContainer"></main>
+
+<script>
+let productosGlobal = [];
+
+// 🔥 contador carrito
+function actualizarContador() {
+  const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  document.getElementById("contadorCarrito").textContent = carrito.length;
+}
+
+// 🔥 agregar carrito
+function agregarAlCarrito(producto) {
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  carrito.push(producto);
+  localStorage.setItem("carrito", JSON.stringify(carrito));
+  actualizarContador();
+  alert("🛒 Agregado");
+}
+
+// 🔥 cargar productos
+async function cargarProductos() {
+  try {
+    const res = await fetch('http://localhost:5000/admin/products');
+    const productos = await res.json();
+    productosGlobal = productos;
+    renderProductos(productos);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+// 🔥 render
+function renderProductos(lista) {
+  const container = document.getElementById("productosContainer");
+  container.innerHTML = "";
+
+  lista.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <img src="${p.imagen || 'https://via.placeholder.com/250x160'}">
+      <h3>${p.nombre}</h3>
+      <p>${p.descripcion || ""}</p>
+      <p class="price">$${p.precio}</p>
+      <button class="btn">Agregar al carrito</button>
+    `;
+
+    card.querySelector("button")
+      .addEventListener("click", () => agregarAlCarrito(p));
+
+    container.appendChild(card);
+  });
+}
+
+// 🔍 buscador
+document.getElementById("searchInput").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  const filtrados = productosGlobal.filter(p =>
+    p.nombre.toLowerCase().includes(q)
+  );
+  renderProductos(filtrados);
+});
+
+cargarProductos();
+actualizarContador();
+</script>
+
+</body>
+</html>

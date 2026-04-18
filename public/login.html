@@ -31,7 +31,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 2rem;
-      width: 320px; /* más compacto */
+      width: 320px;
       text-align: center;
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
     }
@@ -42,13 +42,11 @@
       color: var(--text);
     }
 
-    .input-group {
-      margin-bottom: 1rem;
-    }
+    .input-group { margin-bottom: 1rem; }
 
     .input-group input {
-      width: 90%; /* más estrecho */
-      padding: 0.6rem 0.8rem; /* menos alto y ancho */
+      width: 90%;
+      padding: 0.6rem 0.8rem;
       border-radius: 10px;
       border: none;
       background: #2d3b32;
@@ -56,12 +54,10 @@
       font-size: 0.95rem;
     }
 
-    .input-group input::placeholder {
-      color: var(--text-muted);
-    }
+    .input-group input::placeholder { color: var(--text-muted); }
 
     button {
-      width: 90%; /* igual que los inputs */
+      width: 90%;
       padding: 0.8rem;
       background: var(--green);
       color: #fff;
@@ -80,9 +76,40 @@
       font-size: 0.9rem;
       color: var(--text-muted);
     }
+
+    /* 🔥 NUEVO */
+    .footer-link {
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-link a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-link a:hover {
+      text-decoration: underline;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--green);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .back-btn:hover { background: var(--green-hover); }
   </style>
 </head>
 <body>
+  <a href="index.html" class="back-btn">← Volver al inicio</a>
+
   <div class="card">
     <h2>Iniciar sesión</h2>
     <form id="loginForm">
@@ -94,7 +121,13 @@
       </div>
       <button type="submit">Entrar</button>
     </form>
+
     <p id="mensaje"></p>
+
+    <!-- 🔥 AQUÍ ESTÁ LO NUEVO -->
+    <div class="footer-link">
+      <a href="registro.html">¿Aún no tienes cuenta? Regístrate</a>
+    </div>
   </div>
 
   <script>
@@ -103,17 +136,26 @@
       const username = document.getElementById('username').value;
       const password = document.getElementById('password').value;
 
-      const res = await fetch('/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
-      });
+      try {
+        const res = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
 
-      const data = await res.json();
-      if (data.message === 'Inicio de sesión exitoso') {
-        window.location.href = "productos.html";
-      } else {
-        document.getElementById('mensaje').textContent = data.error;
+        const data = await res.json();
+
+        if (res.ok && data.message === 'Inicio de sesión exitoso') {
+          if (data.role === 'admin') {
+            window.location.href = "admin.html";
+          } else {
+            window.location.href = "Web_usuarios.html";
+          }
+        } else {
+          document.getElementById('mensaje').textContent = data.error || "Error al iniciar sesión";
+        }
+      } catch (err) {
+        document.getElementById('mensaje').textContent = "Error de conexión con el servidor";
       }
     });
   </script>
